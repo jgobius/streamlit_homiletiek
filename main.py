@@ -2,6 +2,7 @@ import os
 
 import requests
 import streamlit as st
+from urllib.parse import urlparse
 from dotenv import load_dotenv
 from streamlit_cookies_controller import CookieController
 
@@ -971,6 +972,16 @@ def _render_cumulative_token_usage_sidebar() -> None:
             st.caption(f"Totaal: {formatteer_eur(kosten_eur)}")
 
 
+def _url_pad() -> str:
+    """Geef het pad van de opgevraagde URL zonder slashes ("" voor de root).
+
+    Gebruikt om deep links te herkennen tijdens het wachten op de
+    cookie-controller (zie main()).
+    """
+    url = st.context.url or ""
+    return urlparse(url).path.strip("/")
+
+
 def main():
     # Stel paginatitel en favicon in (oranje kruis-icoon).
     st.set_page_config(page_icon="static/favicon.png")
@@ -1002,6 +1013,13 @@ def main():
         except TypeError:
             pass  # controller nog niet gereed — volgende render probeert het opnieuw
 
+    # Moet deze render stoppen om op de cookie-controller te wachten? Het
+    # stoppen zelf gebeurt verderop, ná het registreren van de navigatie: een
+    # st.stop() vóór st.navigation() laat Streamlit het opgevraagde pad niet
+    # kennen, waarna de URL naar "/" springt. Daardoor gingen deep links zoals
+    # de resetlink uit de mail (…/Wachtwoord_resetten_bevestigen?token=…)
+    # verloren en kwam de gebruiker op de voorpagina uit.
+    wacht_op_cookies = False
     if 'api_handler' not in st.session_state:
         if not _try_restore_session(controller):
             # st.stop() stopt Python maar de browser verwerkt de render nog,
@@ -1011,7 +1029,7 @@ def main():
             attempts = st.session_state.get('_restore_attempts', 0)
             if attempts < 1:
                 st.session_state['_restore_attempts'] = attempts + 1
-                st.stop()
+                wacht_op_cookies = True
 
     # Verwijder de teller zodra we ingelogd zijn.
     if 'api_handler' in st.session_state:
@@ -1083,23 +1101,34 @@ def main():
     # `Could not find page`-fout wanneer een ingelogde gebruiker erop klikt.
     pages = [dashboard_page, new_analysis_page, liturgisch_jaar_page, church_overview_page, new_church_page, analysis_overview_page, logout_page, reset_password_page, reset_password_confirm_page, login_page, register_page, frontpage]
 
+    # logout_page wordt ook in de unauthenticated lijst opgenomen zodat de
+    # gebruiker op /logout kan blijven staan nadat api_handler is gewist.
+    # Zonder deze toevoeging valt Streamlit terug op de eerste pagina in de
+    # lijst (frontpage) en draait de knop-callback op logout.py niet meer.
+    pages_anoniem = [
+        frontpage,
+        login_page,
+        register_page,
+        forgot_password_page,
+        reset_password_confirm_page,
+        dashboard_page,
+        logout_page,
+    ]
+
+    if wacht_op_cookies:
+        # Bij een deep link (pad ≠ "/") registreren we eerst de navigatie met
+        # álle pagina's (zonder er één te draaien), zodat pad en query-
+        # parameters in de URL blijven staan tot de volgende render mét
+        # cookies. Zo komt de resetlink op de bevestigingspagina uit en blijft
+        # bv. /overview?analysis_id=… na sessieherstel gewoon open. Voor "/"
+        # doen we dit bewust niet: dan kiest de volgende render zelf de juiste
+        # startpagina (dashboard bij ingelogd, voorpagina anders).
+        if _url_pad():
+            st.navigation(pages + [forgot_password_page], position='hidden')
+        st.stop()
+
     if 'api_handler' not in st.session_state:
-        # logout_page wordt ook in de unauthenticated lijst opgenomen zodat de
-        # gebruiker op /logout kan blijven staan nadat api_handler is gewist.
-        # Zonder deze toevoeging valt Streamlit terug op de eerste pagina in de
-        # lijst (frontpage) en draait de knop-callback op logout.py niet meer.
-        pg = st.navigation(
-            [
-                frontpage,
-                login_page,
-                register_page,
-                forgot_password_page,
-                reset_password_confirm_page,
-                dashboard_page,
-                logout_page,
-            ],
-            position='hidden',
-        )
+        pg = st.navigation(pages_anoniem, position='hidden')
         pg.run()
     else:
         pg = st.navigation(pages, position='hidden')
