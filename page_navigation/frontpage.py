@@ -285,8 +285,9 @@ def _render_werkwijze():
     st.divider()
     st.subheader("Kosten en betaling")
     st.markdown(
-        "U betaalt alleen wat het maken van de analyses werkelijk kost, vooral de kosten van de taalmodellen "
-        "en de gekoppelde databronnen. Er is geen abonnement."
+        "Voor nu is het gebruik gratis, omdat de koppeling met een betalingssysteem nog niet is "
+        "geïmplementeerd. Daarna betaalt u alleen wat het maken van de analyses werkelijk kost, vooral de "
+        "kosten van de taalmodellen en de gekoppelde databronnen. Er is geen abonnement."
     )
     st.info(
         "**Praktische informatie**\n\n"
@@ -330,14 +331,15 @@ def _render_vragen():
         ),
         (
             "Wat kost het?",
-            "U betaalt de kostprijs: wat de ingezette taalmodellen kosten, zonder abonnement. Een volledige homiletische analyse kost enkele "
-            "euro's. In de praktijk gebruiken de meeste voorgangers maar een deel van de onderdelen, naast hun "
+            "Voor nu is het gratis, omdat de koppeling met een betalingssysteem nog niet is geïmplementeerd. "
+            "Daarna betaalt u de kostprijs: wat de ingezette taalmodellen kosten, zonder abonnement. Een "
+            "volledige homiletische analyse kost enkele euro's. In de praktijk gebruiken de meeste voorgangers maar een deel van de onderdelen, naast hun "
             "gewone voorbereiding.",
         ),
         (
             "Hoe betaal ik?",
-            "Betalen gaat via Mollie, met iDEAL en andere gangbare betaalmethoden. Na betaling heeft u "
-            "tegoed in uw account om nieuwe analyses te starten.",
+            "Voorlopig hoeft u niet te betalen. De koppeling met een betalingssysteem is nog niet "
+            "geïmplementeerd. Zodra betalen mogelijk is, staat hier hoe het werkt.",
         ),
         (
             "Hoe meld ik me aan?",
