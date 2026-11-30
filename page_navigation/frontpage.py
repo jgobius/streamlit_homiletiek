@@ -86,12 +86,13 @@ def _render_over_ons():
         st.subheader("Jan-Jaap Gobius du Sart")
         st.caption("Technisch architect · Ondernemer · CGK")
         st.markdown(
-            "Jan-Jaap is softwareontwikkelaar, fiscaal jurist en ondernemer. Hij heeft het systeem "
-            "ontworpen en gebouwd, van de servers tot de koppeling met databronnen en taalmodellen."
+            "Jan-Jaap is professioneel softwareontwikkelaar, fiscaal jurist en ondernemer. Als technisch "
+            "architect van VoorbereidVoorgaan.nl heeft hij het systeem ontworpen en gebouwd: van de "
+            "infrastructuur tot de integratie van databronnen en taalmodellen."
         )
         st.markdown(
-            "Hij is lid van de Christelijke Gereformeerde Kerken (CGK). Hij steekt tijd en geld in dit "
-            "platform omdat hij gelooft dat prediking mensen echt kan bereiken."
+            "Hij is lid van de Christelijke Gereformeerde Kerken (CGK). De overtuiging dat prediking mensen "
+            "werkelijk kan bereiken, vormt de drijfveer voor de technische investering die dit platform vergt."
         )
     with col2:
         st.subheader("Wim Otte")
