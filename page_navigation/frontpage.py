@@ -10,7 +10,7 @@ def _render_home():
         "lezingen op, zoekt gegevens over de wijk en de gemeente en maakt analyses die u helpen de "
         "Bijbeltekst te verbinden met het leven van de mensen in de kerk. Het platform is nog experimenteel."
     )
-    st.caption("Een initiatief van Jan-Jaap Gobius du Sart en Wim Otte, zonder winstoogmerk.")
+    st.caption("Een initiatief van Wim Otte en Jan-Jaap Gobius du Sart, zonder winstoogmerk.")
 
     st.divider()
     st.subheader("Wat het platform doet")
