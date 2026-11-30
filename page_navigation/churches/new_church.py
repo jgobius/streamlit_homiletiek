@@ -125,7 +125,7 @@ with col_btn:
                 else:
                     # Geen (volledig) adres gevonden; waarschuw de gebruiker
                     st.session_state["address_error"] = (
-                        "Geen adres gevonden via OpenStreetMap. Vul het adres handmatig in."
+                        "Geen adres gevonden op internet. Vul het adres handmatig in."
                     )
             except Exception as e:
                 st.session_state["address_error"] = f"Adres ophalen mislukt: {e}"
