@@ -5,49 +5,47 @@ def _render_home():
     st.title("Voorbereid voorgaan")
     st.markdown("*Een preek die raakt, begint bij wie er zit*")
     st.markdown(
-        "VoorbereidVoorgaan.nl is een experimenteel platform voor contextuele homiletische analyses, "
-        "speciaal ontwikkeld voor predikanten en voorgangers. Op basis van locatie, gemeente en datum genereert "
-        "het platform een uitgebreide set voorzetten die u helpt aansluiting te vinden tussen de Bijbeltekst en de "
-        "concrete levenswereld van uw gemeente."
+        "VoorbereidVoorgaan.nl helpt predikanten en voorgangers bij het voorbereiden van een kerkdienst. "
+        "U geeft op voor welke gemeente, op welke plek en op welke datum u voorgaat. Het platform haalt de "
+        "lezingen op, zoekt gegevens over de wijk en de gemeente en maakt analyses die u helpen de "
+        "Bijbeltekst te verbinden met het leven van de mensen in de kerk. Het platform is nog experimenteel."
     )
-    st.caption("Een initiatief van Wim Otte en Jan-Jaap Gobius du Sart – zonder commercieel oogmerk.")
+    st.caption("Een initiatief van Wim Otte en Jan-Jaap Gobius du Sart, zonder winstoogmerk.")
 
     st.divider()
-    st.subheader("Drie kernpunten")
+    st.subheader("Wat het platform doet")
     col1, col2, col3 = st.columns(3)
     with col1:
-        st.markdown("**Contextueel**")
+        st.markdown("**Wie er in de kerk zit**")
         st.markdown(
-            "Het platform houdt rekening met wie er in uw kerkzaal zit: demografische gegevens, "
-            "mentaliteitsprofielen en lokale context worden systematisch meegewogen."
+            "Het platform zoekt cijfers op over de wijk, zoals leeftijdsopbouw, opleiding, inkomen en "
+            "verkiezingsuitslagen, en kijkt naar het profiel van uw gemeente. Zo krijgt u een beeld van de "
+            "mensen voor wie u preekt."
         )
     with col2:
-        st.markdown("**Theologisch rigoureus**")
+        st.markdown("**Homiletische tradities**")
         st.markdown(
-            "Het platform put uit een brede homiletische traditie – van Lowry tot Brueggemann, van Noordmans "
-            "tot Rutledge – en verbindt exegetische inzichten met hedendaagse preekleer."
+            "U kunt een preekschets laten maken in de stijl van een homileet, zoals Lowry, Buttrick, "
+            "Brueggemann, Rutledge, Noordmans of Sölle. Daarnaast zijn er exegetische en theologische "
+            "analyses van de lezingen."
         )
     with col3:
-        st.markdown("**Uw gemeente**")
+        st.markdown("**U houdt de regie**")
         st.markdown(
-            "Elke analyse is afgestemd op de specifieke gemeente en locatie die u invoert. "
-            "Geen twee analyses zijn gelijk."
+            "U kiest zelf welke analyses u laat maken. Elke uitkomst kunt u aanpassen of verwijderen "
+            "voordat een volgende analyse erop voortbouwt."
         )
 
     st.divider()
     st.info(
-        "**Disclaimer.** De output van VoorbereidVoorgaan.nl is uitsluitend bedoeld als inspiratiemateriaal "
-        "ter ondersteuning van uw voorbereiding. De verantwoordelijkheid voor de preek – inhoudelijk, "
-        "theologisch en pastoraal – blijft te allen tijde bij de voorganger. Het platform vervangt geen eigen "
-        "studie, gebed of pastorale betrokkenheid."
+        "**Disclaimer.** Wat VoorbereidVoorgaan.nl oplevert, is materiaal voor uw eigen voorbereiding. "
+        "De verantwoordelijkheid voor de preek ligt bij u als voorganger: inhoudelijk, theologisch en "
+        "pastoraal. Uw eigen studie, gebed en kennis van de gemeente blijven de basis."
     )
 
-    st.subheader("Aanmelden als early tester")
+    st.subheader("Aanmelden")
     st.markdown(
-        "VoorbereidVoorgaan.nl bevindt zich in een vroege testfase (early testing). "
-        "U kunt zich vrijblijvend registreren en als early tester meehelpen het platform "
-        "te verbeteren. Houd er rekening mee dat onderdelen nog volop in ontwikkeling zijn en "
-        "kunnen wijzigen."
+        "Maak een account aan via de knop 'Registreren' hieronder. Hebt u al een account, log dan in."
     )
     # Voor reeds ingelogde gebruikers (api_handler aanwezig in session_state)
     # vervangen we de inlog-/registreerknoppen door één 'Naar dashboard'-knop.
@@ -77,9 +75,9 @@ def _render_home():
 def _render_over_ons():
     st.header("Over ons")
     st.markdown(
-        "VoorbereidVoorgaan.nl is een initiatief van twee mensen met verschillende maar complementaire "
-        "achtergronden, verbonden door een gedeelde overtuiging: dat contextuele prediking er toe doet, "
-        "en dat technologie daar op een verantwoorde manier bij kan helpen."
+        "VoorbereidVoorgaan.nl is opgezet door een softwareontwikkelaar en een predikant die ook onderzoeker "
+        "is. Allebei denken ze dat een preek beter landt als de predikant de hoorders kent, en dat taalmodellen "
+        "daarbij kunnen helpen als je ze zorgvuldig inzet."
     )
 
     col1, col2 = st.columns(2, gap="large")
@@ -100,28 +98,25 @@ def _render_over_ons():
         st.caption("Predikant · Onderzoeker · PKN")
         st.markdown(
             "Wim is PKN-predikant en universitair hoofddocent klinische epidemiologie aan de Universiteit "
-            "Utrecht. Hij combineert praktijkervaring als voorganger met wetenschappelijke expertise "
-            "op het gebied van predictiemodellen en generatieve modellen. Hij heeft de databronnen en taalmodellen opgezet."
+            "Utrecht. In zijn onderzoek werkt hij met predictiemodellen en generatieve modellen. Voor dit "
+            "platform heeft hij de databronnen en taalmodellen opgezet."
         )
         st.markdown(
-            "Als voorganger kent hij de praktijk van de "
-            "wekelijkse preekvoorbereiding van binnenuit."
+            "Als voorganger kent hij de wekelijkse preekvoorbereiding uit eigen ervaring."
         )
 
     st.subheader("Waarom dit project?")
     st.markdown(
-        "Beide initiatiefnemers zijn geraakt door hetzelfde probleem: predikanten besteden aanzienlijke tijd "
-        "aan voorbereiding, maar de aansluiting tussen preek en gemeente blijft een kwetsbaar punt. De "
-        "informatie over de concrete leefwereld van gemeenteleden is moeilijk toegankelijk, en de homiletische "
-        "traditie is veelal gefragmenteerd beschikbaar. VoorbereidVoorgaan.nl is een poging om dat gat te "
-        "dichten door de voorbereiding te verrijken."
+        "Predikanten steken veel tijd in hun voorbereiding, en toch sluit een preek niet altijd aan bij de "
+        "gemeente. Wat gemeenteleden in het dagelijks leven bezighoudt, is lastig na te gaan, en de "
+        "homiletische literatuur ligt verspreid over veel boeken en tradities. VoorbereidVoorgaan.nl brengt "
+        "die twee samen, zodat u er tijdens de voorbereiding direct mee kunt werken."
     )
 
-    st.subheader("Non-profit karakter")
+    st.subheader("Zonder winstoogmerk")
     st.markdown(
-        "Het platform heeft geen commercieel oogmerk. Alle kosten worden direct doorberekend aan gebruikers, "
-        "zonder winstopslag. Er is geen externe investeerder, geen advertentiemodel en geen dataverzameling "
-        "voor commerciële doeleinden."
+        "Gebruikers betalen de kosten van het platform, zonder winstopslag. We werken zonder externe "
+        "investeerder en zonder advertenties, en we gebruiken uw gegevens niet voor commerciële doeleinden."
     )
 
 
@@ -130,107 +125,113 @@ def _render_methode():
 
     st.subheader("Kernvraag")
     st.markdown(
-        "Waar hebben voorgangers werkelijk behoefte aan tijdens de voorbereiding van een dienst? Die vraag "
-        "staat centraal in de opzet van VoorbereidVoorgaan.nl. Het antwoord is niet voor alle predikanten "
-        "gelijk. Er zijn echter structurele patronen te identificeren, en die patronen zijn de grondslag voor "
-        "het systeem dat wij hebben gebouwd."
+        "Waar hebben voorgangers behoefte aan als ze een dienst voorbereiden? Dat verschilt per predikant, "
+        "maar er zijn wel terugkerende patronen. Op die patronen hebben we het systeem gebouwd."
     )
 
-    st.subheader("Het probleem: preken die vragen beantwoorden die niemand stelt")
+    st.subheader("Preken die vragen beantwoorden die niemand stelt")
     st.markdown(
-        "De Duitse homileticus Friedrich Niebergall (1866–1932) formuleerde al aan het begin van de twintigste eeuw een "
-        "diagnose van de prediking: veel preken beantwoorden vragen die niemand stelt. Ze zijn "
-        "theologisch solide, exegetisch doordacht – maar ze landen niet, omdat ze geen verbinding maken met "
-        "wat gemeenteleden werkelijk bezighoudt."
+        "Aan het begin van de twintigste eeuw stelde de Duitse homileticus Friedrich Niebergall (1866-1932) "
+        "vast dat veel preken vragen beantwoorden die niemand stelt. Zulke preken kunnen theologisch en "
+        "exegetisch degelijk zijn en toch niet aankomen, omdat ze weinig raken aan wat gemeenteleden "
+        "bezighoudt."
     )
     st.markdown(
-        "Dit inzicht is sindsdien verdiept door decennia van homiletisch onderzoek, maar het probleem is "
-        "hardnekkig. Contextuele informatie over de gemeente als geheel is beschikbaar – maar versnipperd, "
-        "soms moeilijk toegankelijk en zelden systematisch ontsloten voor de preekvoorbereiding."
+        "Homiletici hebben daar sindsdien veel over geschreven, en het probleem bestaat nog steeds. Gegevens "
+        "over een wijk of dorp zijn er wel, maar ze liggen verspreid en worden zelden zo samengebracht dat "
+        "een predikant er bij de voorbereiding iets mee kan."
     )
 
     st.subheader("De twee werelden")
-    st.markdown("Elke preek speelt zich af op het snijvlak van twee werelden:")
+    st.markdown("Een preek brengt twee werelden bij elkaar:")
     col1, col2 = st.columns(2, gap="medium")
     with col1:
         st.markdown("**De wereld van de hoorder**")
         st.markdown(
-            "Wie zijn de mensen die zondag bij elkaar komen? Wat zijn hun zorgen, hun levensvragen, "
-            "hun culturele referentiekader? Welke maatschappelijke thema's spelen in hun directe omgeving?"
+            "Wie zijn de mensen die zondag bij elkaar komen? Waar maken ze zich zorgen over, met welke "
+            "levensvragen lopen ze rond, wat is hun culturele achtergrond? Wat speelt er in hun buurt?"
         )
     with col2:
         st.markdown("**De wereld van de tekst**")
         st.markdown(
-            "Wat zegt de Bijbeltekst – in haar literaire, historische en canonieke context? Welke "
+            "Wat zegt de Bijbeltekst in haar literaire, historische en canonieke context? Welke "
             "theologische claims doet zij? Hoe heeft de kerk door de eeuwen heen met deze tekst geworsteld?"
         )
     st.markdown(
-        "De uitdaging van de prediking is het overbruggen van die twee werelden. VoorbereidVoorgaan.nl legt "
-        "bijzondere nadruk op de wereld van de hoorder – omdat die informatie voor de meeste voorgangers het "
-        "moeilijkst toegankelijk is."
+        "VoorbereidVoorgaan.nl besteedt de meeste aandacht aan de wereld van de hoorder, omdat die informatie "
+        "voor de meeste voorgangers het moeilijkst te vinden is."
     )
 
     st.subheader("Homiletische tradities")
-    st.markdown("Het platform put uit een brede internationale homiletische traditie, waaronder:")
+    st.markdown("De preekschetsen en analyses bouwen onder meer voort op deze homileten:")
 
     tradities = [
-        ("Eugene Lowry", "De narratieve beweging van de preek als het oplossen van een spanning"),
-        ("David Buttrick", "De fenomenologische analyse van hoe beelden zich in het bewustzijn vestigen"),
-        ("Walter Brueggemann", "De profetische verbeelding en de subversieve kracht van de Bijbelse taal"),
-        ("Fleming Rutledge", "De orthodoxe theologie van verzoening en gerechtigheid als homiletisch fundament"),
-        ("Oepke Noordmans", "De dialectische theologie en de radicaliteit van genade in de Nederlandse context"),
-        ("Dorothee Sölle", "De politieke theologie en de stem van de lijdende in de prediking"),
+        ("Eugene Lowry", "de preek als verhaal dat een spanning opbouwt en oplost"),
+        ("David Buttrick", "hoe beelden en stappen in een preek bij de hoorder binnenkomen"),
+        ("Walter Brueggemann", "profetische verbeelding en de ontregelende kracht van Bijbelse taal"),
+        ("Fleming Rutledge", "kruis, verzoening en gerechtigheid als fundament van de prediking"),
+        ("Oepke Noordmans", "de radicaliteit van de genade, vanuit de Nederlandse theologie"),
+        ("Dorothee Sölle", "politieke theologie en de stem van wie lijdt"),
     ]
     for naam, omschrijving in tradities:
-        st.markdown(f"- **{naam}** – {omschrijving}")
+        st.markdown(f"- **{naam}**: {omschrijving}")
+    st.markdown("Er zijn meer stijlen beschikbaar, onder andere die van Jüngel, Peterson en Zornberg.")
 
-    st.subheader("Contextanalyse: databronnen")
+    st.subheader("Gegevens over de omgeving")
+    st.markdown(
+        "Tijdens een analyse zoekt het systeem openbare bronnen op over de omgeving van de kerk. Bij elk "
+        "cijfer staat de bron en het jaar waarop het betrekking heeft."
+    )
     col1, col2, col3 = st.columns(3)
     with col1:
-        st.markdown("**CBS-data**")
+        st.markdown("**Demografie**")
         st.markdown(
-            "Demografische gegevens per gemeente en regio: leeftijdsopbouw, huishoudsamenstelling, "
-            "opleidingsniveau, inkomensverdeling, migratie-achtergrond."
+            "Cijfers van het CBS en AlleCijfers.nl per wijk of buurt: leeftijdsopbouw, huishoudens, "
+            "opleidingsniveau, inkomen en migratieachtergrond."
         )
     with col2:
-        st.markdown("**Motivaction**")
+        st.markdown("**Mentaliteit**")
         st.markdown(
-            "Het Mentality-model onderscheidt acht mentaliteitsgroepen in de Nederlandse samenleving op "
-            "basis van waarden, levensstijl en wereldbeeld, gekoppeld aan de locatie van de gemeente."
+            "Het Mentality-model van Motivaction deelt Nederland in acht groepen in, naar waarden en "
+            "levensstijl. De cijfers per wijk zijn niet openbaar. Het systeem schat daarom uit de demografie "
+            "welke groepen in de wijk en in de gemeente waarschijnlijk sterk vertegenwoordigd zijn."
         )
     with col3:
-        st.markdown("**Politiek stemgedrag**")
+        st.markdown("**Stemgedrag**")
         st.markdown(
-            "Uitslag van gemeenteraads- en Tweede Kamerverkiezingen per stembureau bieden inzicht in "
-            "politieke cultuur en maatschappelijke oriëntatie in het directe verzorgingsgebied."
+            "Uitslagen van gemeenteraads- en Tweede Kamerverkiezingen, onder meer van de Kiesraad, laten "
+            "zien welke politieke voorkeuren er in de omgeving leven."
         )
 
     st.subheader("Kwaliteitsbewaking")
     col1, col2, col3 = st.columns(3)
     with col1:
-        st.markdown("**Adversarial red team**")
+        st.markdown("**Red team**")
         st.markdown(
-            "Een deel van het systeem is ingericht als kritische tegenstem: het stelt vragen bij de output, "
-            "zoekt naar inconsistenties en signaleert theologische of contextuele onzorgvuldigheden."
+            "Als u zelf een preek hebt geschreven, kunt u die laten doorlichten door vijf kritische stemmen "
+            "uit verschillende theologische en filosofische hoeken. Zij wijzen op blinde vlekken, gaten in "
+            "de redenering en zinnen die pastoraal verkeerd kunnen vallen. Daarnaast zijn er negen andere "
+            "vormen van feedback op uw preek."
         )
     with col2:
         st.markdown("**Feedback**")
         st.markdown(
-            "Gebruikers kunnen per analysesectie feedback geven. Deze feedback wordt verwerkt en "
-            "gebruikt voor doorontwikkeling van het systeem."
+            "Bij elk onderdeel van een analyse kunt u een cijfer en een toelichting geven. Die feedback "
+            "gebruiken we om het systeem te verbeteren."
         )
     with col3:
-        st.markdown("**Gecontroleerde bronnen**")
+        st.markdown("**Bronnen**")
         st.markdown(
-            "Het systeem werkt met gestructureerde databronnen om de kans op feitelijke onjuistheden te "
-            "minimaliseren. Waar onzekerheid bestaat, kan de voorganger de output corrigeren of het taalmodel van extra informatie voorzien."
+            "De Bijbelteksten komen uit een eigen database, en cijfers over de omgeving krijgen een "
+            "bronvermelding. Klopt er toch iets niet, dan kunt u de uitkomst aanpassen of het taalmodel "
+            "extra informatie geven voordat u verdergaat."
         )
 
 def _render_werkwijze():
     st.header("Werkwijze")
     st.markdown(
-        "Het platform vraagt weinig van u – de invoer is minimaal, de output is uitgebreid. "
-        "Hieronder vindt u een overzicht van de stappen."
+        "U hoeft maar weinig in te vullen om een uitgebreide set analyses te krijgen. Hieronder staan de "
+        "stappen."
     )
 
     # Korte verwijzing naar het YouTube-kanaal met instructievideo's. Geplaatst
@@ -239,65 +240,63 @@ def _render_werkwijze():
     # specifieke video's niet in (geen iframe), zodat de pagina licht blijft
     # en het kanaal als één bron kan groeien.
     st.info(
-        "📺 **Liever zien hoe het werkt?** Op het YouTube-kanaal "
+        "📺 **Liever kijken?** Op het YouTube-kanaal "
         "[VoorbereidVoorgaan](https://www.youtube.com/@VoorbereidVoorgaan) "
-        "staan korte instructievideo's over inloggen, het aanmaken van een "
-        "kerkdienstanalyse, het exporteren naar Word en andere veelvoorkomende "
-        "handelingen. Een handige aanvulling op de stappen hieronder."
+        "staan korte instructievideo's, onder meer over inloggen, het aanmaken van een "
+        "kerkdienstanalyse en het exporteren naar Word."
     )
 
-    st.markdown("#### Stap 1 – Registreren")
+    st.markdown("#### Stap 1: registreren")
     st.markdown(
-        "VoorbereidVoorgaan.nl is momenteel alleen toegankelijk voor genodigden. U heeft een persoonlijke "
-        "uitnodigingslink nodig om een account aan te maken."
+        "Maak een account aan via de knop 'Registreren' op de startpagina."
     )
 
-    st.markdown("#### Stap 2 – Invoer")
+    st.markdown("#### Stap 2: invoer")
     st.markdown("U voert drie gegevens in:")
     st.markdown(
-        "- **Locatie** – de gemeente of wijk waar uw kerk staat\n"
-        "- **Gemeente** – de kerkelijke gemeenschap waarvoor u de dienst voorbereidt\n"
-        "- **Datum** – de datum van de dienst\n\n"
-        "Op basis van deze drie gegevens worden de bijbehorende Bijbeltekst, de demografische context en "
-        "de mentaliteitsprofielen automatisch geladen. Het systeem is klaar om analyses te genereren."
+        "- **Locatie**: de plaats of wijk waar uw kerk staat\n"
+        "- **Gemeente**: de kerkelijke gemeente waarvoor u de dienst voorbereidt\n"
+        "- **Datum**: de datum van de dienst\n\n"
+        "Met deze gegevens haalt het systeem de lezingen uit het leesrooster op, in de Bijbelvertaling die "
+        "u kiest. U kunt ook eigen lezingen opgeven."
     )
 
-    st.markdown("#### Stap 3 – Analyse")
-    st.markdown("Het systeem is in staat om een uitgebreide homiletische structuur te bieden. Andere handvatten zijn onder andere:")
+    st.markdown("#### Stap 3: analyses")
+    st.markdown("Daarna kiest u welke analyses u wilt laten maken, bijvoorbeeld:")
     st.markdown(
-        "- Een contextprofiel van de gemeente en omgeving\n"
+        "- Een profiel van de gemeente en de omgeving\n"
         "- Demografische en sociaal-culturele duiding\n"
         "- Exegetische aantekeningen bij de perikoop\n"
-        "- Relevante homiletische tradities voor deze tekst\n"
-        "- Suggesties voor thematische focus en narratieve opbouw\n"
+        "- Homiletische tradities die bij deze tekst passen\n"
+        "- Suggesties voor de focus en de opbouw van de preek\n"
         "- Theologische aandachtspunten\n"
-        "- Pastorale verbindingslijnen\n"
-        "- Specifieke perspectieven (bijv. receptiegeschiedenis, ecologisch, politiek)\n\n"
-        "Het genereren duurt doorgaans 1–3 minuten per onderdeel."
+        "- Pastorale lijnen\n"
+        "- Bijzondere perspectieven, zoals receptiegeschiedenis, ecologie of politiek\n\n"
+        "Een onderdeel is meestal binnen 1 tot 3 minuten klaar."
     )
 
-    st.markdown("#### Stap 4 – Werken met de output")
+    st.markdown("#### Stap 4: werken met de uitkomsten")
     st.markdown(
-        "De set analyses wordt stap voor stap door de voorganger gemaakt. Het systeem is niet bedoeld om een kant-en-klare preek te genereren. " \
-        "Het is meer een verzameling van perspectieven, inzichten en suggesties waaruit u selectief kunt putten. De verantwoordelijkheid voor de preek – "
-        "inhoudelijk, theologisch en pastoraal – blijft te allen tijde bij u als voorganger."
+        "U bouwt de set analyses stap voor stap zelf op en kiest daaruit wat u bruikbaar vindt voor uw "
+        "eigen preek. De verantwoordelijkheid voor de preek, inhoudelijk, theologisch en pastoraal, ligt "
+        "bij u als voorganger."
     )
 
     st.divider()
     st.subheader("Kosten en betaling")
     st.markdown(
-        "VoorbereidVoorgaan.nl werkt op basis van kostprijsberekening. U betaalt uitsluitend de werkelijke "
-        "kosten van het genereren van de analyse – voornamelijk de kosten van de taalmodellen die worden "
-        "gebruikt en de gekoppelde databases. Er is geen abonnement en er zijn geen verborgen kosten. "
-        "Testgebruikers krijgen een voorschot van twintig euro om het systeem vrijblijvend te testen."
+        "Voor nu is het gebruik gratis, omdat de koppeling met een betalingssysteem nog niet is "
+        "geïmplementeerd. Daarna betaalt u alleen wat het maken van de analyses werkelijk kost, vooral de "
+        "kosten van de taalmodellen en de gekoppelde databronnen. Er is geen abonnement."
     )
     st.info(
         "**Praktische informatie**\n\n"
-        "- **Generatietijd** – doorgaans 1–3 minuten per onderdeel\n"
-        "- **Output** – tientallen analyses, leesbaar in de browser\n"
-        "- **Leesrooster** – standaard het Oecumenisch Leesrooster\n"
-        "- **Bijbelvertaling** – standaard de Nieuwe Bijbelvertaling (NBV21), maar ook aanwezig zijn de Naardense Bijbel, de Statenvertaling en de Herziene Statenvertaling\n"
-        "- **Taal** – analyses beschikbaar in het Nederlands"
+        "- **Wachttijd**: meestal 1 tot 3 minuten per onderdeel\n"
+        "- **Uitkomst**: tientallen analyses, te lezen in de browser en te exporteren naar Word\n"
+        "- **Leesrooster**: standaard het Oecumenisch Leesrooster, eigen lezingen kan ook\n"
+        "- **Bijbelvertaling**: standaard de NBV21; ook de Bijbel in Gewone Taal, de Herziene "
+        "Statenvertaling en de Statenvertaling zijn beschikbaar\n"
+        "- **Taal**: Nederlands"
     )
 
 
@@ -307,82 +306,78 @@ def _render_vragen():
     _qa = [
         (
             "Voor wie is VoorbereidVoorgaan.nl?",
-            "Het platform is primair ontwikkeld voor PKN-predikanten, maar staat open voor alle voorgangers in "
-            "Nederland die regelmatig een dienst voorbereiden. Ook voorgangers uit aanverwante kerkgenootschappen "
-            "(CGK, NGK, e.a.) kunnen baat hebben bij de analyses.",
+            "Het platform is in de eerste plaats gemaakt voor PKN-predikanten. Iedere voorganger in Nederland "
+            "die regelmatig een dienst voorbereidt, kan het gebruiken, dus ook voorgangers uit bijvoorbeeld de "
+            "CGK of de NGK.",
         ),
         (
             "Is dit een ghostwriter?",
-            "Nee – nadrukkelijk niet. VoorbereidVoorgaan.nl levert exegetische aantekeningen, liedsuggesties, "
-            "preekschetsen en homiletische structuren als inspiratiemateriaal. De inhoud, de toon, de structuur "
-            "en de theologische keuzes van de preek zijn en blijven de verantwoordelijkheid van de voorganger.",
+            "Nee. U krijgt exegetische aantekeningen, liedsuggesties, preekschetsen en andere analyses als "
+            "materiaal voor uw voorbereiding. Wat er in de preek komt, hoe u het zegt en welke theologische "
+            "keuzes u maakt, bepaalt u zelf.",
         ),
         (
             "Hoe betrouwbaar is de output?",
-            "De output is zorgvuldig samengesteld, maar kent beperkingen. Het systeem werkt met gecontroleerde "
-            "databronnen (CBS, Motivaction, verkiezingsdata) en een brede homiletische literatuurbasis. "
-            "Desondanks kunnen taalmodellen fouten maken, nuances missen of verkeerde accenten leggen. "
-            "Alle output kan aangepast en verwijderd worden voordat het als input dient in de verdere analyse. "
-            "Behandel de output altijd als hulpmiddel dat uw eigen oordeel niet vervangt.",
+            "Taalmodellen maken fouten. Ze missen nuances, leggen soms verkeerde accenten en kunnen dingen "
+            "verzinnen. We beperken dat met openbare bronnen met bronvermelding (CBS, verkiezingsuitslagen), "
+            "Bijbelteksten uit een eigen database en een brede homiletische literatuurbasis. U kunt elke "
+            "uitkomst aanpassen of verwijderen voordat een volgende analyse erop voortbouwt. Gebruik de "
+            "uitkomsten als hulpmiddel naast uw eigen oordeel.",
         ),
         (
             "Welke gemeenten en locaties worden ondersteund?",
-            "Het platform ondersteunt heel Nederland. Voor elke gemeente en elke locatie kan een analyse worden "
-            "gegenereerd, op basis van beschikbare CBS-data en mentaliteitsprofielen.",
+            "Heel Nederland. Voor elke plaats en wijk kan een analyse worden gemaakt, op basis van de cijfers "
+            "die het CBS daarvoor publiceert.",
         ),
         (
             "Wat kost het?",
-            "Voor testgebruikers in de testperiode is het gratis. "
-            "Daarna betaalt u de werkelijke kostprijs van de analyse – uitsluitend de kosten van de taalmodellen die "
-            "worden ingezet. Er is geen abonnement. De kosten liggen in de orde van enkele "
-            "euro's per volledige homiletische analyse. " 
-            "In de praktijk zal een voorganger niet alle onderdelen willen gebruiken als aanvulling op bestaande voorbereiding.",
+            "Voor nu is het gratis, omdat de koppeling met een betalingssysteem nog niet is geïmplementeerd. "
+            "Daarna betaalt u de kostprijs: wat de ingezette taalmodellen kosten, zonder abonnement. Een "
+            "volledige homiletische analyse kost enkele euro's. In de praktijk gebruiken de meeste voorgangers maar een deel van de onderdelen, naast hun "
+            "gewone voorbereiding.",
         ),
         (
             "Hoe betaal ik?",
-            "Betaling verloopt via Mollie, met ondersteuning voor iDEAL en andere gangbare betaalmethoden. "
-            "Na betaling heeft u credits om nieuwe analyses te starten binnen uw account.",
+            "Voorlopig hoeft u niet te betalen. De koppeling met een betalingssysteem is nog niet "
+            "geïmplementeerd. Zodra betalen mogelijk is, staat hier hoe het werkt.",
         ),
         (
             "Hoe meld ik me aan?",
-            "VoorbereidVoorgaan.nl bevindt zich in een vroege testfase. U kunt zich vrijblijvend "
-            "registreren via de knop 'Registreren' en als early tester meehelpen het platform te verbeteren. "
-            "Onderdelen zijn nog volop in ontwikkeling en kunnen wijzigen.",
+            "Via de knop 'Registreren' op de startpagina.",
         ),
         (
             "Is mijn data veilig?",
-            "Ja. Wij verzamelen alleen de gegevens die nodig zijn voor het genereren van de analyse (locatie, "
-            "gemeente, datum) en voor de verwerking van betalingen. Er vindt geen verkoop of commercieel gebruik "
-            "van uw gegevens plaats. Vrijwillige feedback wordt geanonimiseerd opgeslagen en verwerkt. Wij voldoen aan de AVG/GDPR.",
+            "Ja. We slaan alleen op wat nodig is voor de analyses (locatie, gemeente, datum) en voor de "
+            "betalingen. We verkopen uw gegevens niet en gebruiken ze niet commercieel. Feedback die u geeft, "
+            "slaan we geanonimiseerd op. We houden ons aan de AVG.",
         ),
         (
             "Welke bijbelvertaling wordt gebruikt?",
-            "Standaard werkt het platform met de Nieuwe Bijbelvertaling (NBV21). Ook de Naardense Bijbel en de (Herziene) Statenvertaling "
-            "zijn beschikbaar. Het onderliggende Grieks voor de NBV21 wordt opgehaald uit de Nestle-Aland Novum Testamentum Graece (NA28). " 
-            "Het Grieks bij de (H)SV komt uit de gereconstrueerde Texus Receptus-versie. "
-            "Beide vertalingen worden, wat OT-lezingen betreft, gekoppeld aan het Hebreeuws uit de Biblia Hebraica Stuttgartensia. "
-            "De Bijbelteksten worden bij de start van een nieuwe kerkdienstanalyse van het Internet gehaald en staan niet in een eigen database.",
+            "Standaard de Nieuwe Bijbelvertaling (NBV21). U kunt ook kiezen voor de Bijbel in Gewone Taal "
+            "(BGT), de Herziene Statenvertaling (HSV) of de Statenvertaling (SV). Het Grieks bij de NBV21 komt "
+            "uit de Nestle-Aland (NA28), het Grieks bij de (H)SV uit de gereconstrueerde Textus Receptus. Voor "
+            "lezingen uit het Oude Testament gebruiken we het Hebreeuws van de Biblia Hebraica Stuttgartensia. "
+            "De Bijbelteksten staan in een eigen database.",
         ),
         (
             "Welk leesrooster?",
-            "Het platform gebruikt het Oecumenisch Leesrooster (in Nederland bekend als de Evangelielijst / RCL). "
-            "Dit is het meest gebruikte leesrooster in de PKN. Het is mogelijk om eigen lezingen in te voeren en te gebruiken.",
+            "Het Oecumenisch Leesrooster, dat in de PKN het meest gebruikt wordt. U kunt ook eigen lezingen "
+            "invoeren.",
         ),
         (
             "Kan ik zelf een preektraditie kiezen?",
-            "Ja, gedeeltelijk. Bij de invoer kunt u een voorkeur opgeven voor een bepaalde homiletische "
-            "benadering (bijv. narratief, thematisch, expositorisch). Een volledig vrije keuze staat op de "
-            "ontwikkelroadmap. Er kan een preekschets gemaakt worden in de stijl van Noordmans, maar ook in de stijl van Sölle.",
+            "Ja. U kunt een preekschets laten maken in de stijl van een bepaalde homileet, bijvoorbeeld Lowry, "
+            "Buttrick, Brueggemann, Rutledge, Noordmans of Sölle.",
         ),
         (
             "Hoe wordt feedback gebruikt?",
-            "Uw feedback per analysesectie (en optionele toelichting) wordt anoniem verwerkt "
-            "voor het verbeteren van de kwaliteit van toekomstige analyses.",
+            "Het cijfer en de toelichting die u per onderdeel geeft, verwerken we anoniem. We gebruiken ze om "
+            "de analyses te verbeteren.",
         ),
         (
             "Wat is de relatie met de universiteit?",
-            "Wim Otte is verbonden aan de Universiteit Utrecht en Tilburg School of Catholic Theology. VoorbereidVoorgaan.nl is echter geen "
-            "onderzoeksproject.",
+            "Wim Otte is verbonden aan de Universiteit Utrecht en de Tilburg School of Catholic Theology. "
+            "VoorbereidVoorgaan.nl is geen onderzoeksproject van die instellingen.",
         ),
     ]
 
@@ -409,5 +404,3 @@ with tab5:
 
 st.divider()
 st.caption("Non-profit · © 2026 VoorbereidVoorgaan.nl · Jan-Jaap Gobius du Sart & Wim Otte")
-
-
