@@ -43,10 +43,9 @@ def _render_home():
         "pastoraal. Uw eigen studie, gebed en kennis van de gemeente blijven de basis."
     )
 
-    st.subheader("Aanmelden als tester")
+    st.subheader("Aanmelden")
     st.markdown(
-        "VoorbereidVoorgaan.nl is nog in een vroege testfase. U kunt zich vrijblijvend registreren en als "
-        "tester helpen het platform te verbeteren. Onderdelen kunnen in deze periode nog veranderen."
+        "Maak een account aan via de knop 'Registreren' hieronder. Hebt u al een account, log dan in."
     )
     # Voor reeds ingelogde gebruikers (api_handler aanwezig in session_state)
     # vervangen we de inlog-/registreerknoppen door één 'Naar dashboard'-knop.
@@ -287,8 +286,7 @@ def _render_werkwijze():
     st.subheader("Kosten en betaling")
     st.markdown(
         "U betaalt alleen wat het maken van de analyses werkelijk kost, vooral de kosten van de taalmodellen "
-        "en de gekoppelde databronnen. Er is geen abonnement. Testgebruikers krijgen een tegoed van twintig "
-        "euro om het systeem vrijblijvend uit te proberen."
+        "en de gekoppelde databronnen. Er is geen abonnement."
     )
     st.info(
         "**Praktische informatie**\n\n"
@@ -332,8 +330,7 @@ def _render_vragen():
         ),
         (
             "Wat kost het?",
-            "Tijdens de testperiode is het voor testgebruikers gratis. Daarna betaalt u de kostprijs: wat de "
-            "ingezette taalmodellen kosten, zonder abonnement. Een volledige homiletische analyse kost enkele "
+            "U betaalt de kostprijs: wat de ingezette taalmodellen kosten, zonder abonnement. Een volledige homiletische analyse kost enkele "
             "euro's. In de praktijk gebruiken de meeste voorgangers maar een deel van de onderdelen, naast hun "
             "gewone voorbereiding.",
         ),
@@ -344,8 +341,7 @@ def _render_vragen():
         ),
         (
             "Hoe meld ik me aan?",
-            "Via de knop 'Registreren'. VoorbereidVoorgaan.nl is nog in een vroege testfase. Als tester helpt "
-            "u het platform te verbeteren. Onderdelen kunnen in deze periode nog veranderen.",
+            "Via de knop 'Registreren' op de startpagina.",
         ),
         (
             "Is mijn data veilig?",
